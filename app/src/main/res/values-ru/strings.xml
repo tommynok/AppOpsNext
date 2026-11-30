@@ -6,7 +6,7 @@
     <string name="template_no_permissions">Разрешения не добавлены</string>
     <string name="permission_back">Назад к разрешениям</string>
     <string name="permission_info_title">О режимах разрешений</string>
-    <string name="permission_info_modes">Режим UID переопределяет режим пакета. Если ни один не задан, в списке отображается «Системное по умолчанию». Разрешения времени выполнения Android могут дополнительно ограничивать доступ.</string>
+    <string name="permission_info_modes">Режим UID переопределяет режим пакета. Если ни один не задан, в списке отображается «По умолчанию». Разрешения времени выполнения Android могут дополнительно ограничивать доступ.</string>
     <string name="permission_info_scope">Изменения UID затрагивают все приложения с общим UID, включая скрытые. В окне подтверждения перечислены затронутые пакеты.</string>
     <string name="permission_info_selection">Выбор сохраняется при поиске и фильтрации по режиму. «Выбрать все» добавляет видимые приложения. «Снять выбор» убирает только видимые приложения. Скрытие системных приложений убирает их из выбора.</string>
     <string name="permission_info_unknown">Нераспознанные режимы отображаются так, как их возвращает Android. Эти строки нельзя редактировать или выбирать для пакетных изменений.</string>
@@ -47,7 +47,7 @@
     <string name="status_runtime_mode_pending_detail">Активный бэкенд отобразится после начала попытки подключения.</string>
     <string name="status_runtime_mode_native">Нативный демон</string>
     <string name="status_runtime_mode_native_connecting">Нативный демон · Запуск</string>
-    <string name="status_runtime_mode_native_detail">Shizuku выдаёт права shell и запускает демон. Далее запросы AppOps идут через приватные каналы процесса.</string>
+    <string name="status_runtime_mode_native_detail">Shizuku предоставляет права shell и запускает демон. Далее запросы AppOps идут через приватные каналы процесса.</string>
     <string name="status_runtime_mode_user_service">Резервный UserService</string>
     <string name="status_runtime_mode_user_service_connecting">Резервный UserService · Подключение</string>
     <string name="status_runtime_mode_user_service_detail">Нативный демон не смог запуститься, поэтому AppOpsNext автоматически переключился на Shizuku UserService.</string>
@@ -93,7 +93,7 @@
     <string name="changes_empty_show_all">Показать все приложения</string>
     <string name="user_select_space">Выбрать пространство пользователя</string>
     <string name="user_id">ID пользователя %1$d</string>
-    <string name="user_private_space">Личное пространство</string>
+    <string name="user_private_space">Частное пространство</string>
     <string name="user_work_profile">Рабочий профиль</string>
     <string name="user_unnamed">Пользователь %1$d</string>
     <string name="app_icon_description">Значок приложения %1$s</string>
@@ -124,14 +124,14 @@
     <string name="app_detail_mode_deny_fallback_failed">Android отклонил «Запретить», и автоматический переход на «Игнорировать» тоже не удался.</string>
     <string name="app_detail_mode_deny_fallback_applied_title">Автоматически изменено на «Игнорировать»</string>
     <string name="app_detail_mode_deny_fallback_applied">Android отклонил «Запретить». AppOpsNext восстановил исходное значение и успешно установил для этого разрешения режим «Игнорировать».</string>
-    <string name="app_detail_mode_deny_fallback_dont_show">Больше не показывать результат этого автоматического отката</string>
+    <string name="app_detail_mode_deny_fallback_dont_show">Больше не показывать результат автоматической замены</string>
     <string name="app_detail_mode_change_rejected_hint">Система не сохранила запрошенный режим. AppOps не может разрешить то, что заблокировано разрешением времени выполнения Android или политикой производителя, но может дополнительно ограничить выданное разрешение.</string>
     <string name="app_detail_mode_change_rejected_policy_hint">Система не сохранила выбранный режим. Это разрешение не связано с разрешением времени выполнения, поэтому изменение, вероятнее всего, отклонила система или политика производителя. AppOpsNext не может обойти это ограничение.</string>
     <string name="app_detail_mode_allow_foreground_hint">Android отклонил «Разрешить». Если это разрешение поддерживает доступ во время использования, можете вручную попробовать «Только на переднем плане».</string>
     <string name="app_detail_mode_runtime_managed_hint">В этой системе Android управляет этим AppOp через разрешение времени выполнения и не принимает прямые изменения AppOps.</string>
     <string name="app_detail_mode_permission_flag_title">Установлено «Игнорировать» через разрешение</string>
     <string name="app_detail_mode_permission_flag_deny">Эта система не принимает «Запретить» для данного разрешения, поэтому AppOpsNext использовал «Игнорировать».</string>
-    <string name="app_detail_mode_permission_flag_applied">Здесь Android управляет этим AppOp через разрешение времени выполнения. AppOpsNext пометил разрешение как отозванное для совместимости: у приложения остаётся разрешение, но AppOp работает как «Игнорировать».</string>
+    <string name="app_detail_mode_permission_flag_applied">Здесь Android управляет этим AppOp через разрешение времени выполнения. AppOpsNext пометил разрешение как отозванное для совместимости: у приложения остаётся разрешение, но AppOp отображается как «Игнорировать».</string>
     <string name="app_detail_mode_permission_flag_settings">В системных настройках разрешение всё ещё может отображаться как выданное.</string>
     <string name="app_detail_mode_permission_flag_dont_show">Больше не показывать</string>
     <string name="app_detail_mode_try_foreground">Попробовать «Только на переднем плане»</string>
@@ -148,7 +148,7 @@
     <string name="app_op_mode_allow">Разрешить</string>
     <string name="app_op_mode_ignore">Игнорировать</string>
     <string name="app_op_mode_deny">Запретить</string>
-    <string name="app_op_mode_default">Системное по умолчанию</string>
+    <string name="app_op_mode_default">По умолчанию</string>
     <string name="app_detail_implicit_default_hint">Явный режим AppOps не задан. Системное значение по умолчанию всё ещё может разрешать доступ.</string>
     <string name="app_op_change_modified">Изменено в AppOpsNext</string>
     <string name="app_op_change_elsewhere">В последний раз AppOpsNext установил «%1$s». Текущая настройка отличается.</string>
@@ -196,7 +196,7 @@
     <string name="settings_connection_summary_title">Подключение</string>
     <string name="settings_connection_connected">Подключено · %1$s</string>
     <string name="diagnostic_log_title">Диагностический отчёт</string>
-    <string name="diagnostic_log_summary">Среда устройства, состояние подключения и последние %1$d событий приложения</string>
+    <string name="diagnostic_log_summary">Среда устройства, состояние подключения и последние события приложения (%1$d)</string>
     <plurals name="diagnostic_log_compact_summary">
         <item quantity="one">Последнее %1$d событие приложения</item>
         <item quantity="few">Последние %1$d события приложения</item>
@@ -228,7 +228,7 @@
     <string name="history_auto_refresh_summary">Обновляется каждые %1$d мин., пока открыт экран истории, приложение на переднем плане и подключён Shizuku. Последнее обновление: %2$s</string>
     <string name="history_never_updated">Ещё не обновлялось</string>
     <string name="history_waiting_for_backend">История загрузится автоматически после подключения привилегированного сервиса.</string>
-    <string name="history_partial_failure">Не удалось загрузить историю для %1$d разрешений. Остальные результаты доступны.</string>
+    <string name="history_partial_failure">Не удалось загрузить историю по части разрешений (%1$d). Остальные результаты доступны.</string>
     <string name="history_failure_backend">Привилегированный сервис не подключён, поэтому история недоступна.</string>
     <string name="history_failure_command">Android не смог вернуть историю разрешений.</string>
     <string name="history_failure_timeout">Превышено время ожидания чтения истории разрешений. Попробуйте позже.</string>
@@ -238,9 +238,9 @@
     <string name="history_never_recorded">Нет</string>
     <string name="history_system_records">Обращения</string>
     <string name="history_rejections">Отказы</string>
-    <string name="history_access_reject_counts">%1$d обращений · %2$d отказов</string>
-    <string name="history_access_reject_interval_counts">%1$d обращений · %2$d отказов · ещё %3$d учтено за интервал</string>
-    <string name="history_interval_accesses_apart">Ещё %1$d обращений получены из счётчиков интервалов и не включены выше. Интервалы считают каждое обращение, а отдельные записи система может объединять, поэтому они считаются раздельно.</string>
+    <string name="history_access_reject_counts">Обращений: %1$d · отказов: %2$d</string>
+    <string name="history_access_reject_interval_counts">Обращений: %1$d · отказов: %2$d · ещё за интервал: %3$d</string>
+    <string name="history_interval_accesses_apart">Дополнительные обращения из счётчиков интервалов (%1$d) не включены выше. Интервалы считают каждое обращение, а отдельные записи система может объединять, поэтому они считаются раздельно.</string>
     <string name="history_caveat_individual">Отдельные записи: для камеры, микрофона, местоположения и некоторых других разрешений система хранит отдельные записи в течение 7 дней. Точность времени и объединение записей зависят от системы, поэтому число записей не обязано совпадать с числом обращений.</string>
     <string name="history_caveat_intervals">Счётчики интервалов: остальные разрешения имеют только счётчики за интервал, которые на шкале времени показаны отдельно с их границами. Интервалы считают каждое обращение, тогда как отдельные записи система может объединять, поэтому они считаются раздельно. Когда интервал частично перекрывается с отдельными записями, учитываются только обращения сверх них. Из-за объединения записей это число может быть чуть завышено.</string>
     <string name="history_caveat_denials">Отказы: система считает отклонённые попытки только по интервалам, прибавляя единицу за каждый отказ. Это отличается от подсчёта отдельных записей, поэтому эти числа нельзя сравнивать напрямую. Отказы включены в сводку и статистику по приложениям, но не на шкалу времени. Отсутствие записей об отказах не гарантирует, что попыток не было.</string>
@@ -269,7 +269,7 @@
     <string name="settings_saved_history">Управление сохранёнными записями</string>
     <string name="settings_saved_history_count">Сохранено: %1$d</string>
     <string name="settings_saved_history_range">%1$s – %2$s</string>
-    <string name="settings_saved_history_usage">%1$s из %2$s записей · %3$s</string>
+    <string name="settings_saved_history_usage">Записей: %1$s из %2$s · %3$s</string>
     <string name="settings_saved_history_nearly_full">Почти заполнено. По достижении лимита самые старые записи будут удаляться.</string>
     <string name="settings_saved_history_empty">Нет сохранённых записей</string>
     <string name="settings_saved_history_entry">Сохранение истории</string>
@@ -287,7 +287,7 @@
     <string name="settings_delete_range">Удалить диапазон</string>
     <string name="settings_delete_all_saved">Удалить все</string>
     <string name="settings_delete_confirm_range">Будет удалено записей (%3$d) с %1$s по %2$s. Это действие нельзя отменить.</string>
-    <string name="settings_delete_confirm_all">Будут удалены все %1$d сохранённых записей. Это действие нельзя отменить.</string>
+    <string name="settings_delete_confirm_all">Будут удалены все сохранённые записи (%1$d). Это действие нельзя отменить.</string>
     <string name="settings_delete_confirm_unreadable">Нечитаемые сохранённые записи будут удалены. Это действие нельзя отменить.</string>
     <string name="settings_delete_nothing">В этом диапазоне нет сохранённых записей.</string>
     <string name="settings_delete_saved_history_title">Удалить сохранённые записи</string>
@@ -302,9 +302,9 @@
     <string name="history_apps_empty">Нет затронутых приложений</string>
     <string name="history_apps_empty_detail">Ни одно приложение не обращалось к этому разрешению за выбранный период.</string>
     <string name="history_apps_context">%1$s · %2$s</string>
-    <string name="history_apps_count">%1$d приложений</string>
-    <string name="history_apps_access_unit">обращений</string>
-    <string name="history_apps_denied_unit">отказов</string>
+    <string name="history_apps_count">Приложений: %1$d</string>
+    <string name="history_apps_access_unit">обращ.</string>
+    <string name="history_apps_denied_unit">отказ.</string>
     <string name="history_apps_interval_count">ещё %1$d за интервал</string>
     <string name="history_apps_sort_activity">Общая активность</string>
     <string name="history_apps_sort_accesses">Обращения</string>
@@ -322,7 +322,7 @@
     <string name="templates_custom_empty">Создайте шаблон, чтобы повторно применять одинаковые правила к разным приложениям.</string>
     <string name="template_create">Создать</string>
     <string name="template_new_app_policy_title">Правила для новых приложений</string>
-    <string name="template_new_app_policy_description">Автоматически применяет базовые настройки приватности. Этот шаблон нельзя удалить. Для автоматического применения должен быть запущен Shizuku. При включённом «Применять сразу после установки» правила срабатывают без открытия AppOpsNext. Периодическая фоновая проверка обрабатывает пропущенные приложения. Если разрешены уведомления, отправляется краткий отчёт.</string>
+    <string name="template_new_app_policy_description">Автоматически применяет базовые настройки приватности. Этот шаблон нельзя удалить. Для автоматического применения должен быть запущен Shizuku. При включённом «Применять сразу после установки» правила срабатывают без открытия AppOpsNext. Периодическая фоновая проверка обрабатывает пропущенные приложения. Если разрешены уведомления, отправляется краткое уведомление о результате.</string>
     <string name="template_new_app_auto_apply">Автоматически применять к новым приложениям</string>
     <string name="template_preview_more">%1$s +%2$d</string>
     <string name="template_preview_count_only">+%1$d</string>
@@ -342,9 +342,9 @@
     <string name="template_create_title">Новый шаблон разрешений</string>
     <string name="template_name">Название шаблона</string>
     <string name="templates_empty">Шаблонов разрешений пока нет</string>
-    <string name="templates_empty_detail">Новые шаблоны включают типовые правила для камеры, микрофона, местоположения, буфера обмена, уведомлений и контактов в системном режиме по умолчанию.</string>
+    <string name="templates_empty_detail">Новые шаблоны включают типовые правила для камеры, микрофона, местоположения, буфера обмена, уведомлений и контактов в режиме по умолчанию.</string>
     <string name="template_rule_count">Правил разрешений: %1$d</string>
-    <string name="template_rule_count_compact">%1$d правил</string>
+    <string name="template_rule_count_compact">Правил: %1$d</string>
     <string name="template_rule_summary">%1$s: %2$s</string>
     <string name="template_editor_detail">При применении шаблона AppOpsNext записывает каждое правило для приложения или для UID — в зависимости от того, что поддерживает разрешение.</string>
     <string name="template_reorder_hint">Нажмите и удерживайте разрешение, чтобы изменить его порядок.</string>
@@ -358,7 +358,7 @@
     <string name="template_delete_message">Шаблон «%1$s» и все его правила будут удалены.</string>
     <string name="batch_confirm_title">Подтвердить пакетные изменения</string>
     <string name="batch_confirm_template">Операция: %1$s</string>
-    <string name="batch_confirm_summary">Будет изменено разрешений: %2$d в %1$d приложениях.</string>
+    <string name="batch_confirm_summary">Будет изменено разрешений: %2$d (приложений: %1$d).</string>
     <string name="batch_guard_option">Защитить эти настройки после применения</string>
     <string name="batch_confirm_warning">Каждое изменение записывается и считывается повторно. При сбое по возможности восстанавливается исходное значение.</string>
     <string name="batch_running_title">Применение пакетных изменений</string>
@@ -388,7 +388,7 @@
     <string name="app_op_label_read_clipboard">Чтение буфера обмена</string>
     <string name="app_op_label_write_clipboard">Запись в буфер обмена</string>
     <string name="app_op_label_post_notification">Отправка уведомлений</string>
-    <string name="app_op_label_body_sensors">Нательные датчики</string>
+    <string name="app_op_label_body_sensors">Датчики тела</string>
     <string name="app_op_label_activity_recognition">Физическая активность</string>
     <string name="app_op_label_read_contacts">Чтение контактов</string>
     <string name="app_op_label_write_contacts">Изменение контактов</string>
@@ -428,7 +428,7 @@
     <string name="app_op_label_establish_vpn">Создание VPN-службы</string>
     <string name="app_op_label_install_packages">Установка неизвестных приложений</string>
     <string name="app_op_label_exact_alarm">Точные будильники и напоминания</string>
-    <string name="app_op_label_usage_stats">Доступ к статистике использования</string>
+    <string name="app_op_label_usage_stats">Доступ к данным об использовании</string>
     <string name="app_op_label_device_identifiers">Идентификаторы устройства</string>
     <string name="app_op_label_restricted_settings">Ограниченные настройки</string>
     <string name="miui_op_label_wifi_change">Включение и выключение Wi-Fi</string>
@@ -470,7 +470,7 @@
     <string name="miui_op_label_get_oaid">Получение OAID</string>
     <string name="miui_op_label_get_oaid_user">Получение пользовательского OAID</string>
     <string name="miui_op_label_get_phone_number_operator">Номер телефона и оператор</string>
-    <string name="miui_op_label_sec_control_dns">Управление защитным DNS</string>
+    <string name="miui_op_label_sec_control_dns">Контроль безопасности DNS</string>
     <string name="miui_op_label_can_be_recorded">Может быть записано</string>
     <string name="miui_op_label_media_projection">Трансляция и запись экрана</string>
     <string name="miui_op_label_android_location_real">Доступ к реальному местоположению (системный API)</string>
@@ -500,7 +500,7 @@
     <string name="history_not_loaded">История ещё не загружена</string>
     <string name="history_snapshot_updated">Обновлено: %1$s</string>
     <string name="monitor_title">Монитор доступа</string>
-    <string name="monitor_summary">Записывает обращения к разрешениям, о которых сообщает система, и уведомляет по вашим настройкам.</string>
+    <string name="monitor_summary">Фиксирует системные события доступа к разрешениям и отправляет уведомления по вашим настройкам.</string>
     <string name="monitor_notification_required">Для получения оповещений мониторинга необходимо разрешить уведомления. Также не отключайте каналы уведомлений монитора.</string>
     <string name="monitor_notification_summary">Разрешите уведомления и оставьте включённым канал монитора, чтобы получать оповещения.</string>
     <string name="monitor_state_on">Вкл. · %1$s</string>
@@ -509,7 +509,7 @@
     <string name="experimental_monitor_section">Мониторинг</string>
     <string name="experimental_diagnostics_section">Диагностика</string>
     <string name="monitor_open_notification_settings">Открыть настройки уведомлений</string>
-    <string name="monitor_explainer">Журнал формируется из событий обращения к разрешениям, которые передаёт система. Поддержка зависит от устройства. Во время работы монитора отображается постоянное уведомление.</string>
+    <string name="monitor_explainer">Журнал ведётся по событиям доступа, которые передаёт система. Поддержка зависит от устройства. Во время работы монитора отображается постоянное уведомление.</string>
     <string name="monitor_checking">Выполняется самопроверка…</string>
     <string name="monitor_check_passed">Найдены соответствующие системные регистрации. Мониторинг активен.</string>
     <string name="monitor_check_unconfirmed">Не удалось подтвердить системные регистрации. Формат может не поддерживаться, либо наблюдатели отсутствуют. Можете всё равно включить мониторинг, но события могут не приходить.</string>
@@ -538,7 +538,7 @@
         <item quantity="other">Будут удалены %1$d записи. Это действие нельзя отменить.</item>
     </plurals>
     <string name="watchers_title">Наблюдатели за изменениями разрешений</string>
-    <string name="watchers_information">О регистрациях наблюдателей</string>
+    <string name="watchers_information">О подписках наблюдателей</string>
     <string name="watchers_summary">Просмотр процессов, подписанных на изменения режимов разрешений.</string>
     <string name="background_stop_title">Остановить фоновую работу</string>
     <string name="background_install_watcher">Наблюдатель установок</string>
@@ -548,19 +548,19 @@
     <string name="background_stop_action">Остановить</string>
     <string name="watchers_explainer">На этой странице перечислены процессы, отслеживающие изменения режимов разрешений. Это не история обращений. Система сама решает, какие изменения получает каждый процесс.\n\nНажмите на процесс, чтобы посмотреть, что он отслеживает.</string>
     <string name="watchers_unavailable">Не удалось прочитать реестр. Проверьте привилегированное подключение. Также устройство может использовать неподдерживаемый формат.</string>
-    <string name="watchers_incomplete">Некоторые регистрации не удалось разобрать. Список может быть неполным.</string>
+    <string name="watchers_incomplete">Некоторые подписки не удалось разобрать. Список может быть неполным.</string>
     <string name="watchers_snapshot_time">Снимок сделан: %1$s</string>
     <string name="watchers_empty">Наблюдатели за режимами не обнаружены</string>
     <string name="watchers_empty_detail">Потяните вниз, чтобы сделать новый снимок.</string>
     <string name="watchers_uid">UID %1$d</string>
-    <string name="watchers_owner_summary">UID %1$d · PID %2$d · регистраций: %3$d</string>
+    <string name="watchers_owner_summary">UID %1$d · PID %2$d · подписок: %3$d</string>
     <string name="watchers_expand">Подробнее</string>
     <string name="watchers_collapse">Свернуть</string>
     <string name="watchers_owner_unresolved">Для этого UID не удалось определить ни одного видимого пакета.</string>
     <string name="watchers_owner_packages">Пакеты, связанные с этим UID (при общем UID нельзя однозначно определить одного владельца):\n%1$s</string>
-    <string name="watchers_reported_op">Операция обратного вызова: %1$s</string>
-    <string name="watchers_operations">Регистрации операций: %1$s</string>
-    <string name="watchers_packages">Регистрации пакетов: %1$s</string>
+    <string name="watchers_reported_op">Передаваемая операция: %1$s</string>
+    <string name="watchers_operations">Отслеживает операции: %1$s</string>
+    <string name="watchers_packages">Отслеживает пакеты: %1$s</string>
     <string name="watchers_scope_unknown">Область операций или пакетов не определена.</string>
     <string name="watchers_uid_unrestricted">Фильтр UID: без ограничений</string>
     <string name="watchers_uid_filter">Фильтр UID: %1$d</string>
@@ -793,12 +793,12 @@
     <string name="guard_events_section">Недавние изменения</string>
     <string name="guard_events_clear">Очистить</string>
     <string name="guard_events_empty">Изменений не обнаружено.</string>
-    <string name="guard_event_drift">%1$s · %2$s изменилось на «%3$s». Целевой режим — «%4$s».</string>
-    <string name="guard_event_restored">%1$s · %2$s изменилось на «%3$s» и было восстановлено в «%4$s»</string>
-    <string name="guard_event_restore_failed">%1$s · %2$s изменилось на «%3$s». Не удалось восстановить «%4$s».</string>
-    <string name="guard_event_restore_limit">%1$s · %2$s изменилось на «%3$s». Достигнут лимит автовосстановления, поэтому настройка пока не восстановлена.</string>
-    <string name="guard_event_restore_pending">%1$s · %2$s изменилось на «%3$s». Будет восстановлено в «%4$s» позже.</string>
-    <string name="guard_event_headline_restored">Восстановлено в «%1$s»</string>
+    <string name="guard_event_drift">%1$s · %2$s — режим изменён на «%3$s». Целевой режим: «%4$s».</string>
+    <string name="guard_event_restored">%1$s · %2$s — режим изменён на «%3$s» и восстановлен на «%4$s»</string>
+    <string name="guard_event_restore_failed">%1$s · %2$s — режим изменён на «%3$s». Не удалось восстановить «%4$s».</string>
+    <string name="guard_event_restore_limit">%1$s · %2$s — режим изменён на «%3$s». Достигнут лимит автовосстановления, поэтому настройка пока не восстановлена.</string>
+    <string name="guard_event_restore_pending">%1$s · %2$s — режим изменён на «%3$s». Позже будет восстановлен на «%4$s».</string>
+    <string name="guard_event_headline_restored">Восстановлено: «%1$s»</string>
     <string name="guard_event_headline_drift">Только уведомление · цель «%1$s»</string>
     <string name="guard_event_headline_failed">Не удалось восстановить «%1$s»</string>
     <string name="guard_event_headline_limit">Не восстановлено · достигнут лимит</string>
@@ -809,7 +809,7 @@
     <string name="guard_service_title">Защита в реальном времени включена</string>
     <string name="guard_confirm_option">Защитить эту настройку</string>
     <string name="temporary_allow_option">Разрешить временно</string>
-    <string name="temporary_allow_summary">После применения режим вернётся к «%2$s», если «%1$s» не используется в течение 2 минут или примерно через %3$s после выхода из приложения или блокировки экрана.</string>
+    <string name="temporary_allow_summary">После применения режим вернётся к «%2$s», если %1$s не используется в течение 2 минут, либо примерно через %3$s после выхода из приложения или блокировки экрана.</string>
     <string name="temporary_allow_notification_item">Разрешить временно · %1$s · %2$s</string>
     <string name="temporary_allow_status_waiting">Вернётся к «%1$s», если не используется</string>
     <string name="temporary_allow_status_leaving">Вернётся к «%1$s» после выхода или блокировки</string>
@@ -867,7 +867,7 @@
         <item quantity="other">%1$d настройки точек мониторинга</item>
     </plurals>
     <string name="backup_preview_monitor_templates">Шаблоны монитора: добавить %1$d · уже есть %2$d</string>
-    <string name="backup_preview_guard">Защита настроек: к текущим правилам добавляется %1$d</string>
+    <string name="backup_preview_guard">Защита настроек: к текущим добавляется правил — %1$d</string>
     <string name="backup_preview_guard_mode">Способ проверки защиты: %1$s</string>
     <string name="backup_preview_guard_skipped">Пропущено правил: %1$d (приложения не установлены)</string>
     <string name="backup_preview_skipped">Части, не поддерживаемые этой версией, будут пропущены</string>
