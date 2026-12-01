@@ -499,24 +499,24 @@
     <string name="new_app_policy_notification_pending_title">Ожидают правила: %1$s</string>
     <string name="history_not_loaded">История ещё не загружена</string>
     <string name="history_snapshot_updated">Обновлено: %1$s</string>
-    <string name="monitor_title">Монитор доступа</string>
+    <string name="monitor_title">Мониторинг доступа</string>
     <string name="monitor_summary">Фиксирует системные события доступа к разрешениям и отправляет уведомления по вашим настройкам.</string>
-    <string name="monitor_notification_required">Для получения оповещений мониторинга необходимо разрешить уведомления. Также не отключайте каналы уведомлений монитора.</string>
-    <string name="monitor_notification_summary">Разрешите уведомления и оставьте включённым канал монитора, чтобы получать оповещения.</string>
+    <string name="monitor_notification_required">Для получения оповещений мониторинга необходимо разрешить уведомления. Также не отключайте каналы уведомлений мониторинга.</string>
+    <string name="monitor_notification_summary">Разрешите уведомления и оставьте включённым канал мониторинга, чтобы получать оповещения.</string>
     <string name="monitor_state_on">Вкл. · %1$s</string>
     <string name="monitor_state_off">Выкл. · %1$s</string>
     <string name="monitor_about_title">О мониторинге доступа</string>
     <string name="experimental_monitor_section">Мониторинг</string>
     <string name="experimental_diagnostics_section">Диагностика</string>
     <string name="monitor_open_notification_settings">Открыть настройки уведомлений</string>
-    <string name="monitor_explainer">Журнал ведётся по событиям доступа, которые передаёт система. Поддержка зависит от устройства. Во время работы монитора отображается постоянное уведомление.</string>
+    <string name="monitor_explainer">Журнал ведётся по событиям доступа, которые передаёт система. Поддержка зависит от устройства. Во время работы мониторинга отображается постоянное уведомление.</string>
     <string name="monitor_checking">Выполняется самопроверка…</string>
     <string name="monitor_check_passed">Найдены соответствующие системные регистрации. Мониторинг активен.</string>
     <string name="monitor_check_unconfirmed">Не удалось подтвердить системные регистрации. Формат может не поддерживаться, либо наблюдатели отсутствуют. Можете всё равно включить мониторинг, но события могут не приходить.</string>
     <string name="monitor_enable_unconfirmed">Всё равно включить</string>
     <string name="monitor_registry_unconfirmed_running">Мониторинг включён, но его системные регистрации не удалось подтвердить.</string>
     <string name="monitor_callback_failed">Некоторые события не удалось прочитать. Мониторинг может быть неполным: %1$s</string>
-    <string name="monitor_log_title">Журнал монитора</string>
+    <string name="monitor_log_title">Журнал мониторинга</string>
     <plurals name="monitor_log_summary">
         <item quantity="one">%1$d запись</item>
         <item quantity="few">%1$d записи</item>
@@ -525,12 +525,12 @@
     </plurals>
     <string name="monitor_log_summary_empty">Все обращения, переданные в точку мониторинга</string>
     <string name="monitor_log_hint">Нажмите на запись, чтобы открыть разрешения этого приложения.</string>
-    <string name="monitor_log_details_title">О журнале монитора</string>
+    <string name="monitor_log_details_title">О журнале мониторинга</string>
     <string name="monitor_log_details">Здесь сохраняются все обращения, переданные в точку мониторинга, независимо от того, было ли показано уведомление. До 50 000 записей, самые старые удаляются первыми.</string>
-    <string name="monitor_log_empty">Здесь записываются обращения, зафиксированные во время работы монитора.</string>
+    <string name="monitor_log_empty">Здесь записываются обращения, зафиксированные во время работы мониторинга.</string>
     <string name="monitor_log_empty_title">Записей пока нет</string>
     <string name="monitor_log_empty_filtered">Нет записей, подходящих под фильтр</string>
-    <string name="monitor_log_clear">Очистить журнал монитора</string>
+    <string name="monitor_log_clear">Очистить журнал мониторинга</string>
     <plurals name="monitor_log_clear_confirm">
         <item quantity="one">Будет удалена %1$d запись. Это действие нельзя отменить.</item>
         <item quantity="few">Будут удалены %1$d записи. Это действие нельзя отменить.</item>
@@ -544,7 +544,7 @@
     <string name="background_install_watcher">Наблюдатель установок</string>
     <string name="background_stop_summary">Работает: %1$s</string>
     <string name="background_stop_summary_none">В фоне ничего не запущено</string>
-    <string name="background_stop_confirm">Монитор доступа отключается, а процесс наблюдателя установок в Shizuku завершается. Вместе с этим отключается «Применять сразу после установки». Записи монитора сохраняются.</string>
+    <string name="background_stop_confirm">Мониторинг доступа отключается, а процесс наблюдателя установок в Shizuku завершается. Вместе с этим отключается «Применять сразу после установки». Записи мониторинга сохраняются.</string>
     <string name="background_stop_action">Остановить</string>
     <string name="watchers_explainer">На этой странице перечислены процессы, отслеживающие изменения режимов разрешений. Это не история обращений. Система сама решает, какие изменения получает каждый процесс.\n\nНажмите на процесс, чтобы посмотреть, что он отслеживает.</string>
     <string name="watchers_unavailable">Не удалось прочитать реестр. Проверьте привилегированное подключение. Также устройство может использовать неподдерживаемый формат.</string>
@@ -565,9 +565,9 @@
     <string name="watchers_uid_unrestricted">Фильтр UID: без ограничений</string>
     <string name="watchers_uid_filter">Фильтр UID: %1$d</string>
     <string name="monitor_check_failed">Сбой самопроверки: %1$s</string>
-    <string name="monitor_ongoing_title">Монитор доступа работает</string>
+    <string name="monitor_ongoing_title">Мониторинг доступа работает</string>
     <string name="monitor_ongoing_text">Отслеживается точек мониторинга: %1$d</string>
-    <string name="monitor_channel_status">Состояние монитора</string>
+    <string name="monitor_channel_status">Состояние мониторинга</string>
     <string name="monitor_channel_alert">Обращения к разрешениям (всплывающие)</string>
     <string name="monitor_reported_total">Зафиксировано: %1$d</string>
     <string name="monitor_reported_total_denied">Зафиксировано: %1$d · Отказано: %2$d</string>
@@ -605,7 +605,7 @@
     <string name="monitor_more_accesses">и ещё %1$d</string>
     <string name="monitor_heads_up_title">Всплывающие уведомления</string>
     <string name="monitor_heads_up_summary">Выкл.: тихий значок в строке состояния со счётчиком. Вкл.: уведомление появляется поверх экрана.</string>
-    <string name="monitor_targets_locked">%1$s · редактируется при выключенном мониторе</string>
+    <string name="monitor_targets_locked">%1$s · редактируется при выключенном мониторинге</string>
     <string name="monitor_targets_selected_header">Отслеживаются</string>
     <string name="monitor_targets_other_header">Не отслеживаются</string>
     <string name="monitor_targets_operations">%1$s</string>
@@ -619,7 +619,7 @@
     <string name="monitor_not_running">Не запущен · повтор при следующем открытии приложения</string>
     <string name="monitor_access_count">%1$s · ×%2$d</string>
     <string name="monitor_stopped_reason">Не запущен · %1$s</string>
-    <string name="monitor_event_count_note">Счётчик показывает, сколько раз было зафиксировано обращение. Для разрешения, которое срабатывает постоянно (например, местоположение в навигаторе), можно задать интервал уведомлений в настройках монитора. Отслеживаются только приложения в этом профиле пользователя.</string>
+    <string name="monitor_event_count_note">Счётчик показывает, сколько раз было зафиксировано обращение. Для разрешения, которое срабатывает постоянно (например, местоположение в навигаторе), можно задать интервал уведомлений в настройках мониторинга. Отслеживаются только приложения в этом профиле пользователя.</string>
     <string name="monitor_throttle_minutes">мин.</string>
     <string name="monitor_throttle_seconds">сек.</string>
     <string name="monitor_throttle_invalid">Введите значение от 1 секунды до %1$d минут.</string>
@@ -638,22 +638,22 @@
     <string name="monitor_example_every_minute">Раз в минуту</string>
     <string name="monitor_example_on_screen_too">И на экране</string>
     <string name="monitor_example_every_30_seconds">Раз в 30 сек.</string>
-    <string name="monitor_templates_title">Шаблоны монитора</string>
+    <string name="monitor_templates_title">Шаблоны мониторинга</string>
     <string name="monitor_templates_summary">Настройте одинаковые точки мониторинга для нескольких приложений</string>
     <string name="monitor_templates_hint">Добавьте отслеживаемые разрешения и примените одинаковые параметры оповещений к выбранным приложениям.</string>
-    <string name="monitor_templates_locked">Выключите монитор, чтобы применить шаблон. Шаблоны по-прежнему можно просматривать и редактировать.</string>
-    <string name="monitor_templates_details_title">О шаблонах монитора</string>
+    <string name="monitor_templates_locked">Выключите мониторинг, чтобы применить шаблон. Шаблоны по-прежнему можно просматривать и редактировать.</string>
+    <string name="monitor_templates_details_title">О шаблонах мониторинга</string>
     <string name="monitor_templates_details_add">Применение шаблона добавляет его разрешения к каждому выбранному приложению. Уже отслеживаемые разрешения сохраняются.</string>
     <string name="monitor_templates_details_replace">Разрешения из шаблона получают его параметры оповещений, заменяя существующие настройки для этих точек мониторинга. Остальные точки не меняются.</string>
     <string name="monitor_templates_details_skip">Неподдерживаемые разрешения пропускаются и перечисляются в результате.</string>
-    <string name="monitor_templates_details_lock">Выключите монитор доступа перед применением шаблона. Просматривать и редактировать шаблоны можно и при включённом мониторе.</string>
+    <string name="monitor_templates_details_lock">Выключите мониторинг доступа перед применением шаблона. Просматривать и редактировать шаблоны можно и при включённом мониторинге.</string>
     <string name="monitor_templates_builtin_header">Встроенные шаблоны</string>
     <string name="monitor_templates_custom_header">Пользовательские шаблоны</string>
     <string name="monitor_templates_empty">Шаблонов пока нет.</string>
     <string name="monitor_templates_advice_header">Дополнительные советы</string>
     <string name="monitor_templates_advice_hint">Используйте эти рекомендации для настройки отдельных точек мониторинга.</string>
     <string name="monitor_template_create">Новый шаблон</string>
-    <string name="monitor_template_create_title">Новый шаблон монитора</string>
+    <string name="monitor_template_create_title">Новый шаблон мониторинга</string>
     <string name="monitor_template_rename">Переименовать</string>
     <string name="monitor_template_rename_title">Переименовать шаблон</string>
     <string name="monitor_template_apply">Применить к приложениям</string>
@@ -699,7 +699,7 @@
     <string name="monitor_point_background_title">Только вне экрана</string>
     <string name="monitor_point_background_summary">Пропускать обращения, пока это приложение открыто на экране. Служба переднего плана считается работой вне экрана, поэтому навигация в фоне с уведомлением всё равно фиксируется.</string>
     <string name="monitor_point_background_short">Только вне экрана</string>
-    <string name="monitor_alert_default">Как в настройках монитора</string>
+    <string name="monitor_alert_default">Как в настройках мониторинга</string>
     <string name="monitor_alert_silent">Тихо</string>
     <string name="monitor_alert_loud">Всплывающее</string>
     <string name="monitor_outcome_all">Все</string>
@@ -723,10 +723,10 @@
     <string name="monitor_all_ops_warning_text">Лишний шум: многие из этих разрешений постоянно используются обычными приложениями. Если не задать интервал, уведомления забьются за несколько секунд.\n\nСовместимость: проверен только основной список. О части разрешений система никогда не сообщает, их номера зависят от прошивки, а назначение может не совпадать с названием.</string>
     <string name="action_confirm">Подтвердить</string>
     <string name="action_do_not_ask_again">Больше не спрашивать</string>
-    <string name="monitor_settings_title">Настройки монитора</string>
+    <string name="monitor_settings_title">Настройки мониторинга</string>
     <string name="monitor_clear">Очистить</string>
     <string name="monitor_battery_title">Включена оптимизация батареи</string>
-    <string name="monitor_battery_summary">Системное энергосбережение может завершить это приложение и остановить монитор без предупреждения. Нажмите, чтобы открыть системные настройки. В некоторых прошивках этот параметр находится в другом месте, поэтому скройте это уведомление, когда настроите.</string>
+    <string name="monitor_battery_summary">Системное энергосбережение может завершить это приложение и остановить мониторинг без предупреждения. Нажмите, чтобы открыть системные настройки. В некоторых прошивках этот параметр находится в другом месте, поэтому скройте это уведомление, когда настроите.</string>
     <string name="monitor_battery_dismiss">Скрыть это уведомление</string>
     <string name="batch_requested_mode">Установить: %1$s</string>
     <string name="batch_show_targets">Показать изменения</string>
@@ -841,10 +841,10 @@
     </plurals>
 
     <!-- Резервное копирование -->
-    <string name="settings_backup_section">Резервная копия и перенос</string>
+    <string name="settings_backup_section">Резервное копирование и перенос</string>
     <string name="settings_backup_summary">Создание или восстановление копии настроек</string>
     <string name="settings_backup_export">Создать копию</string>
-    <string name="settings_backup_export_detail">Сохраняет в файл шаблоны, настройки приложения, конфигурацию «Монитора доступа» и правила «Защиты настроек»</string>
+    <string name="settings_backup_export_detail">Сохраняет в файл шаблоны, настройки приложения, конфигурацию «Мониторинга доступа» и правила «Защиты настроек»</string>
     <string name="settings_backup_import">Восстановить из копии</string>
     <string name="settings_backup_import_detail">Перед восстановлением показывает, что изменится</string>
     <string name="backup_preview_title">Восстановление из копии</string>
@@ -853,7 +853,7 @@
     <string name="backup_preview_templates">Шаблоны: добавить %1$d, уже есть %2$d</string>
     <string name="backup_preview_new_app_defaults">Правила для новых приложений: заменяются на правила из копии</string>
     <string name="backup_preview_settings">Настройки приложения: заменяются на настройки из копии</string>
-    <string name="backup_preview_monitor">Монитор доступа: %1$s и %2$s заменяют текущую настройку</string>
+    <string name="backup_preview_monitor">Мониторинг доступа: %1$s и %2$s заменяют текущую настройку</string>
     <plurals name="backup_preview_monitor_apps">
         <item quantity="one">%1$d приложение</item>
         <item quantity="few">%1$d приложения</item>
@@ -866,7 +866,7 @@
         <item quantity="many">%1$d настроек точек мониторинга</item>
         <item quantity="other">%1$d настройки точек мониторинга</item>
     </plurals>
-    <string name="backup_preview_monitor_templates">Шаблоны монитора: добавить %1$d · уже есть %2$d</string>
+    <string name="backup_preview_monitor_templates">Шаблоны мониторинга: добавить %1$d · уже есть %2$d</string>
     <string name="backup_preview_guard">Защита настроек: к текущим добавляется правил — %1$d</string>
     <string name="backup_preview_guard_mode">Способ проверки защиты: %1$s</string>
     <string name="backup_preview_guard_skipped">Пропущено правил: %1$d (приложения не установлены)</string>
@@ -874,9 +874,9 @@
     <string name="backup_import_action">Восстановить</string>
     <string name="backup_details">Подробнее</string>
     <string name="backup_details_title">О резервных копиях</string>
-    <string name="backup_details_contents">В резервную копию входят шаблоны, общие настройки, список приложений и конфигурация «Монитора доступа» (точки мониторинга и шаблоны), а также правила и режим проверки «Защиты настроек».</string>
-    <string name="backup_details_merge">Восстановленные шаблоны (в том числе шаблоны монитора) добавляются в конец списка; полные дубликаты по названию и правилам пропускаются. Правила для новых приложений, общие настройки, а также список приложений и точки «Монитора доступа» заменяются данными из копии. Правила «Защиты настроек» заменяют текущие для тех же разрешений, а остальные сохраняются. Правила для отсутствующих на устройстве приложений пропускаются.</string>
-    <string name="backup_details_excluded">Резервная копия не включает сохранённую историю и изменения, найденные «Защитой настроек». Восстановление не включает «Монитор доступа» автоматически — включите его в «Настройках монитора».</string>
+    <string name="backup_details_contents">В резервную копию входят шаблоны, общие настройки, список приложений и конфигурация «Мониторинга доступа» (точки мониторинга и шаблоны), а также правила и режим проверки «Защиты настроек».</string>
+    <string name="backup_details_merge">Восстановленные шаблоны (в том числе шаблоны мониторинга) добавляются в конец списка; полные дубликаты по названию и правилам пропускаются. Правила для новых приложений, общие настройки, а также список приложений и точки «Мониторинга доступа» заменяются данными из копии. Правила «Защиты настроек» заменяют текущие для тех же разрешений, а остальные сохраняются. Правила для отсутствующих на устройстве приложений пропускаются.</string>
+    <string name="backup_details_excluded">Резервная копия не включает сохранённую историю и изменения, найденные «Защитой настроек». Восстановление не включает «Мониторинг доступа» автоматически — включите его в «Настройках мониторинга».</string>
     <string name="backup_rejected_title">Не удалось восстановить</string>
     <string name="backup_rejected_foreign">Этот файл не является резервной копией AppOpsNext.</string>
     <string name="backup_rejected_newer">Эта резервная копия создана в более новой версии AppOpsNext. Обновите приложение и повторите восстановление.</string>
