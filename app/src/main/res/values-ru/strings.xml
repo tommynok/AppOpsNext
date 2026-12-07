@@ -738,8 +738,8 @@
     <string name="monitor_vendor_refused">Система отклонила приватные разрешения MIUI: %1$s</string>
     <string name="monitor_vendor_unknown">Приватные разрешения MIUI отправлены на мониторинг, но не подтверждены в реестре: %1$s</string>
     <string name="monitor_vendor_refused_item">%1$s (%2$s)</string>
-    <string name="monitor_all_ops_warning_title">Перед включением</string>
-    <string name="monitor_all_ops_warning_text">Лишний шум: многие из этих разрешений постоянно используются обычными приложениями. Если не задать интервал, уведомления забьются за несколько секунд.\n\nСовместимость: проверен только основной список. О части разрешений система никогда не сообщает, их номера зависят от прошивки, а назначение может не совпадать с названием.</string>
+    <string name="monitor_all_ops_warning_title">Обратите внимание</string>
+    <string name="monitor_all_ops_warning_text">Полный список открывает системные и служебные разрешения, помимо проверенного набора.\n\nЧастые оповещения: многие из этих разрешений постоянно используются обычными приложениями. Если не включить «Ограничить частоту» для такой точки, уведомления переполнятся за несколько секунд.\n\nНеполная поддержка: проверен только базовый список. О некоторых из них система вообще не сообщает, их коды зависят от прошивки, а фактическое назначение может отличаться от названия.</string>
     <string name="action_confirm">Подтвердить</string>
     <string name="action_do_not_ask_again">Больше не спрашивать</string>
     <string name="monitor_settings_title">Настройки мониторинга</string>
@@ -779,7 +779,7 @@
     <string name="guard_mode_periodic">Почасовая проверка</string>
     <string name="guard_mode_periodic_summary">Проверяет примерно каждый час и при открытии приложения. Фактический интервал задаёт планировщик системы.</string>
     <string name="guard_mode_realtime">В реальном времени</string>
-    <string name="guard_mode_realtime_summary">Обнаруживает изменения через системного наблюдателя. Требует постоянного уведомления и приостанавливается при отключении привилегированного сервиса.</string>
+    <string name="guard_mode_realtime_summary">Обнаруживает изменения через системного наблюдателя. Требует постоянного уведомления. При отключении привилегированного сервиса приостанавливается.</string>
     <string name="guard_rules_section">Защищённые настройки</string>
     <string name="guard_check_now">Проверить сейчас</string>
     <string name="guard_checking">Проверка</string>
