@@ -244,7 +244,7 @@
     <string name="history_management_selected_count">Выбрано разрешений: %1$d. Изменения сохранятся только после применения.</string>
     <string name="history_no_selected_permissions">Разрешения не выбраны</string>
     <string name="history_no_selected_permissions_detail">Здесь отображается история обращений к каждому выбранному разрешению.</string>
-    <string name="history_auto_refresh_summary">Обновляется каждые %1$d мин., пока открыт экран истории, приложение на переднем плане и подключён привилегированный сервис. Последнее обновление: %2$s</string>
+    <string name="history_auto_refresh_summary">Обновляется каждые %1$d мин., пока открыт экран истории, приложение на переднем плане и подключён привилегированный сервис.\nПоследнее обновление: %2$s</string>
     <string name="history_never_updated">Ещё не обновлялось</string>
     <string name="history_waiting_for_backend">История загрузится автоматически после подключения привилегированного сервиса.</string>
     <string name="history_partial_failure">Не удалось загрузить историю по части разрешений (%1$d). Остальные результаты доступны.</string>
