@@ -921,17 +921,17 @@
     <string name="backup_export_failed">Не удалось создать резервную копию</string>
     <string name="backup_imported">Резервная копия восстановлена</string>
     <string name="backup_import_failed">Не удалось восстановить из копии</string>
-    <string name="favorite_section_title">Часто используемые</string>
+    <string name="favorite_section_title">Избранное</string>
     <string name="favorite_section_rest">Все</string>
     <string name="app_detail_section_attention">Требуют внимания</string>
-    <string name="favorite_add">Добавить в частые</string>
-    <string name="favorite_remove">Убрать из частых</string>
-    <string name="favorite_hint_title">Часто используемые разрешения</string>
-    <string name="favorite_intro_how">Нажмите и удерживайте любое разрешение и выберите «Добавить в частые».</string>
-    <string name="favorite_intro_where">Часто используемые разрешения отображаются первыми в разделе «По разрешениям» и в сведениях о приложении. То же самое можно сделать в разделе «По разрешениям», нажав на звёздочку в верхней панели открытого разрешения.</string>
+    <string name="favorite_add">Добавить в избранное</string>
+    <string name="favorite_remove">Убрать из избранного</string>
+    <string name="favorite_hint_title">Избранные разрешения</string>
+    <string name="favorite_intro_how">Нажмите и удерживайте любое разрешение и выберите «Добавить в избранное».</string>
+    <string name="favorite_intro_where">Избранные разрешения отображаются первыми в разделе «По разрешениям» и в сведениях о приложении. То же самое можно сделать в разделе «По разрешениям», нажав на звёздочку в верхней панели открытого разрешения.</string>
     <string name="favorite_intro_step_press">Удерживайте</string>
     <string name="favorite_intro_step_top">Закреплено сверху</string>
-    <string name="permission_info_favorites">Нажмите и удерживайте разрешение или коснитесь звёздочки на экране разрешения, чтобы добавить его в «Часто используемые» — такие разрешения всегда отображаются первыми в списке и в сведениях о приложении.</string>
+    <string name="permission_info_favorites">Нажмите и удерживайте разрешение или коснитесь звёздочки на экране разрешения, чтобы добавить его в «Избранное» — такие разрешения всегда отображаются первыми в списке и в сведениях о приложении.</string>
     <string name="permission_info_open">Нажмите на приложение, чтобы открыть его сведения с именем пакета, UID и историей изменений.</string>
     <string name="permission_row_changed_by">AppOpsNext · %1$s</string>
 </resources>
