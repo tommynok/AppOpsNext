@@ -1,6 +1,7 @@
 package dev.izumi.appopsnext.presentation.history
 
 import android.text.format.DateUtils
+import androidx.activity.compose.BackHandler
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.infiniteRepeatable
@@ -50,6 +51,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -82,11 +84,13 @@ import dev.izumi.appopsnext.presentation.components.MainPageEntryIcon
 import dev.izumi.appopsnext.presentation.components.MainPageChevron
 import java.text.DateFormat
 import java.text.NumberFormat
+import java.time.LocalDate
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.util.Date
 import java.util.Locale
 import kotlin.math.abs
+import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -99,10 +103,12 @@ fun HistoryOverviewScreen(
     onPermissionSelected: (HistoryPermission) -> Unit,
     onPermissionsChanged: (List<String>) -> Unit,
     onPermissionOrderChanged: (List<String>) -> Unit,
+    onAppSelected: (InstalledApp) -> Unit,
     modifier: Modifier = Modifier,
     bottomBar: @Composable () -> Unit = {},
 ) {
     var showPermissionManagement by rememberSaveable { mutableStateOf(false) }
+    var openDay by rememberSaveable { mutableStateOf<Long?>(null) }
     var showInformation by rememberSaveable { mutableStateOf(false) }
     Scaffold(
         modifier = modifier,
@@ -156,6 +162,17 @@ fun HistoryOverviewScreen(
                 },
             )
         }
+        // The heatmap covers every day with data, whatever range the cards show.
+        val heatmap = remember(uiState) {
+            val zoneId = ZoneId.systemDefault()
+            val today = LocalDate.now(zoneId)
+            val counts = HistoryStatistics.accessesByDay(uiState.permissions, zoneId)
+            HistoryHeatmapData(
+                counts = counts,
+                start = HistoryStatistics.heatmapStart(today, counts, uiState.saveIndividualHistory),
+                end = today,
+            )
+        }
         PullToRefreshBox(
             isRefreshing = uiState.isLoading,
             onRefresh = onRefresh,
@@ -165,11 +182,13 @@ fun HistoryOverviewScreen(
         ) {
             HistoryOverviewContent(
                 uiState = rangedState,
+                heatmap = heatmap,
                 timeRange = timeRange,
                 onTimeRangeChange = onTimeRangeChange,
                 onPermissionSelected = onPermissionSelected,
                 onPermissionOrderChanged = onPermissionOrderChanged,
                 onManagePermissions = { showPermissionManagement = true },
+                onOpenDay = { openDay = it.toEpochDay() },
                 modifier = Modifier.fillMaxSize(),
             )
         }
@@ -188,6 +207,17 @@ fun HistoryOverviewScreen(
             onDismiss = { showPermissionManagement = false },
         )
     }
+    openDay?.let { epochDay ->
+        HistoryDaySheet(
+            day = LocalDate.ofEpochDay(epochDay),
+            permissions = uiState.permissions,
+            onAppSelected = { app ->
+                openDay = null
+                onAppSelected(app)
+            },
+            onDismiss = { openDay = null },
+        )
+    }
     if (showInformation) {
         HistoryOverviewInformationDialog(
             uiState = uiState,
@@ -199,13 +229,20 @@ fun HistoryOverviewScreen(
 @Composable
 private fun HistoryOverviewContent(
     uiState: HistoryUiState,
+    heatmap: HistoryHeatmapData,
     timeRange: HistoryTimeRange,
     onTimeRangeChange: (HistoryTimeRange) -> Unit,
     onPermissionSelected: (HistoryPermission) -> Unit,
     onPermissionOrderChanged: (List<String>) -> Unit,
     onManagePermissions: () -> Unit,
+    onOpenDay: (LocalDate) -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    // The day picked on the heatmap; its panel closes once the page scrolls or on back.
+    var selectedDay by rememberSaveable { mutableStateOf<Long?>(null) }
+    val selectedDate = selectedDay?.let(LocalDate::ofEpochDay)
+        ?.takeIf { it in heatmap.start..heatmap.end }
+    BackHandler(enabled = selectedDate != null) { selectedDay = null }
     var displayedPermissions by remember {
         mutableStateOf(uiState.permissions)
     }
@@ -217,6 +254,11 @@ private fun HistoryOverviewContent(
     }
     val listState = rememberLazyListState()
     val coroutineScope = rememberCoroutineScope()
+    LaunchedEffect(listState) {
+        snapshotFlow { listState.isScrollInProgress }
+            .filter { it }
+            .collect { selectedDay = null }
+    }
     LaunchedEffect(uiState.permissions) {
         if (draggedOperationName == null) {
             displayedPermissions = uiState.permissions
@@ -410,6 +452,17 @@ private fun HistoryOverviewContent(
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
                     }
+                }
+                item {
+                    HistoryHeatmap(
+                        counts = heatmap.counts,
+                        dataStart = heatmap.start,
+                        dataEnd = heatmap.end,
+                        selected = selectedDate,
+                        onSelectedChange = { selectedDay = it?.toEpochDay() },
+                        onOpenDay = onOpenDay,
+                        modifier = Modifier.padding(vertical = 4.dp),
+                    )
                 }
                 item {
                     MainPageSectionTitle(
@@ -1023,12 +1076,14 @@ private fun SevenDayHistoryChart(
 }
 
 @Composable
-private fun TimelineHistoryItem(
+internal fun TimelineHistoryItem(
     item: ResolvedHistoryEvent,
     isFirst: Boolean,
     isLast: Boolean,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
+    /** Names the permission where one list mixes several. */
+    permissionLabel: String? = null,
 ) {
     val lineColor = MaterialTheme.colorScheme.outlineVariant
     val markerColor = MaterialTheme.colorScheme.primary
@@ -1121,6 +1176,16 @@ private fun TimelineHistoryItem(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 val foreground = item.event.uidState in ForegroundUidStates
+                permissionLabel?.let { label ->
+                    Text(
+                        text = label,
+                        style = MaterialTheme.typography.labelMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.weight(1f, fill = false),
+                    )
+                }
                 Text(
                     text = stringResource(
                         if (foreground) {
@@ -1245,3 +1310,9 @@ private const val HISTORY_DRAG_SCROLL_EDGE_PX = 96
 private const val HISTORY_DRAG_SCROLL_STEP_PX = 24f
 
 private val ForegroundUidStates = setOf("top", "fg", "fgs")
+
+private data class HistoryHeatmapData(
+    val counts: Map<LocalDate, Int>,
+    val start: LocalDate,
+    val end: LocalDate,
+)
