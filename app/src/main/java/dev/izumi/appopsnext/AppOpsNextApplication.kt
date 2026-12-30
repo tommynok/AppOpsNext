@@ -5,14 +5,21 @@ import android.content.ComponentName
 import android.content.Intent
 import android.os.Handler
 import android.os.Looper
+import android.os.SystemClock
 import dev.izumi.appopsnext.privilege.PrivilegeAccess
 import dev.izumi.appopsnext.privilege.WorkingMode
 import dev.izumi.appopsnext.privilege.WorkingModeStore
+import dev.izumi.appopsnext.sensors.PreferencesSensorBlockStore
+import dev.izumi.appopsnext.sensors.PrivilegedSensorBlockBackend
+import dev.izumi.appopsnext.sensors.SensorBlocks
 import dev.izumi.appopsnext.root.RootAccess
 import android.os.Process
 import android.os.Build
 import android.content.pm.PackageManager
+import dev.izumi.appopsnext.appops.AppOpRuntimePermissionCatalog
 import dev.izumi.appopsnext.appops.AppOpsReadCapabilities
+import dev.izumi.appopsnext.appops.CompanionRestriction
+import dev.izumi.appopsnext.appops.command.AppOpMode
 import dev.izumi.appopsnext.appops.AppOpsReadProbe
 import dev.izumi.appopsnext.appops.AppOpsRepository
 import dev.izumi.appopsnext.appops.UserUids
@@ -20,6 +27,7 @@ import dev.izumi.appopsnext.appops.changes.AppOpChangeDriftMonitor
 import dev.izumi.appopsnext.appops.changes.AppOpChangeLog
 import dev.izumi.appopsnext.appops.StructuredAppOpsReads
 import dev.izumi.appopsnext.appops.model.PackageOpsLoadResult
+import dev.izumi.appopsnext.appops.PendingGrantCheck
 import dev.izumi.appopsnext.appops.RevokedCompatWriteMemory
 import dev.izumi.appopsnext.apps.InstalledAppsRepository
 import dev.izumi.appopsnext.apps.UserAppsRepository
@@ -28,6 +36,7 @@ import dev.izumi.appopsnext.diagnostics.DiagnosticEnvironmentCollector
 import dev.izumi.appopsnext.diagnostics.DiagnosticLogRepository
 import dev.izumi.appopsnext.diagnostics.DiagnosticLogTier
 import dev.izumi.appopsnext.guard.GuardController
+import dev.izumi.appopsnext.guard.GuardMode
 import dev.izumi.appopsnext.guard.GuardNotifier
 import dev.izumi.appopsnext.guard.GuardRepository
 import dev.izumi.appopsnext.temporary.TemporaryAllowController
@@ -42,19 +51,23 @@ import dev.izumi.appopsnext.history.HistoryArchiveRecorder
 import dev.izumi.appopsnext.history.HistoryArchiveStore
 import dev.izumi.appopsnext.history.HistorySnapshotStore
 import dev.izumi.appopsnext.monitor.AppOpsMonitorController
+import dev.izumi.appopsnext.monitor.AppOpsMonitorService
 import dev.izumi.appopsnext.monitor.MonitorEventLog
+import dev.izumi.appopsnext.monitor.MonitorRestorer
 import dev.izumi.appopsnext.monitor.MonitorTargetsRepository
 import dev.izumi.appopsnext.monitor.VendorMonitorOps
 import dev.izumi.appopsnext.newapps.NewAppPolicyCoordinator
 import dev.izumi.appopsnext.newapps.NewAppPolicyStateRepository
 import dev.izumi.appopsnext.presentation.app_detail.AppDetailDisplayCache
 import java.io.File
+import java.io.IOException
 import kotlinx.coroutines.CoroutineScope
 import dev.izumi.appopsnext.update.UpdateInstaller
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.filterIsInstance
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -86,6 +99,15 @@ class AppOpsNextApplication : Application() {
 
     val installedAppsRepository: InstalledAppsRepository by lazy {
         InstalledAppsRepository(this)
+    }
+
+    internal val sensorBlocks by lazy {
+        SensorBlocks(
+            store = PreferencesSensorBlockStore(this),
+            backend = PrivilegedSensorBlockBackend(this, installedAppsRepository),
+            scope = applicationScope,
+            onFailure = { message, error -> diagnosticLogRepository.error("SensorBlocks", message, error) },
+        )
     }
 
     val userAppsRepository: UserAppsRepository by lazy {
@@ -179,7 +201,12 @@ class AppOpsNextApplication : Application() {
             markChangedElsewhere = appOpChangeLog::markChangedElsewhere,
             betweenWrites = { action -> appOpsRepository.betweenWrites(action) },
             scope = applicationScope,
+            platformDefaultOf = structuredAppOpsReads::defaultMode,
         )
+    }
+
+    val pendingGrantCheck: PendingGrantCheck by lazy {
+        PendingGrantCheck(packageManager, appOpsRepository::isRuntimePermissionGranted)
     }
 
     val guardRepository: GuardRepository by lazy { GuardRepository(this) }
@@ -258,6 +285,7 @@ class AppOpsNextApplication : Application() {
             privilegedServiceClient = privilegedServiceClient,
             diagnosticLog = diagnosticLogRepository,
             appOpsRepository = appOpsRepository,
+            pendingGrantCheck = pendingGrantCheck,
             restorableChanges = appOpChangeLog::restorable,
             writeMemory = revokedCompatWriteMemory,
         )
@@ -311,6 +339,76 @@ class AppOpsNextApplication : Application() {
             diagnosticLog = diagnosticLogRepository,
             eventLog = monitorEventLog,
             probeVendorOps = ::probeVendorOps,
+            loadOpTable = {
+                if (privilegedServiceClient.ensureConnected()) appOpsReadCapabilities.resolve()
+            },
+        )
+    }
+
+    private val monitorRestorer by lazy {
+        MonitorRestorer(
+            isEnabled = { userSettingsRepository.settings.first().backgroundMonitor },
+            isRunning = { appOpsMonitorController.isRunning },
+            isAccessReady = PrivilegeAccess::isReady,
+            startService = { AppOpsMonitorService.start(this) },
+            onRefused = { error ->
+                diagnosticLogRepository.info(
+                    source = "Monitor",
+                    message = "Monitor not restored from the background; tried again when the app is opened. " +
+                        "${error::class.java.simpleName}: ${error.message}",
+                )
+            },
+            nowMillis = SystemClock::elapsedRealtime,
+        )
+    }
+
+    private fun restoreMonitor(waitsForAccess: Boolean = false) {
+        applicationScope.launch {
+            try {
+                monitorRestorer.restore(waitsForAccess)
+            } catch (error: IOException) {
+                diagnosticLogRepository.error("Monitor", "Unable to read the monitor settings.", error)
+            }
+        }
+    }
+
+    /**
+     * The operation that has to be restricted along with [operationName] for
+     * [mode] to hold, null where there is none or the app lacks its permission.
+     */
+    internal suspend fun companionRestriction(
+        packageName: String,
+        uid: Int,
+        userId: Int?,
+        operationName: String,
+        mode: AppOpMode,
+    ): String? {
+        val companion = CompanionRestriction.companionOf(operationName, mode) ?: return null
+        val permission = AppOpRuntimePermissionCatalog.requiredPermission(companion) ?: return null
+        val granted = if (userId == null) {
+            packageManager.checkPermission(permission, packageName) == PackageManager.PERMISSION_GRANTED
+        } else {
+            appOpsRepository.isRuntimePermissionGranted(packageName, uid, permission) == true
+        }
+        return companion.takeIf { granted }
+    }
+
+    fun onAppForeground() {
+        privilegedServiceClient.onAppForeground()
+        restoreMonitor()
+        // An app that was hidden when the saved requests were applied may be back.
+        sensorBlocks.replay(onlyMissing = true)
+    }
+
+    /** Called when the last screen closes. */
+    fun releaseBackendWhenIdle() {
+        privilegedServiceClient.releaseWhenIdle(
+            inUse = {
+                appOpsMonitorController.isRunning ||
+                    (guardRepository.mode.first() == GuardMode.REALTIME && guardRepository.rules.first().isNotEmpty()) ||
+                    temporaryAllowRepository.entries().isNotEmpty()
+            },
+            betweenWrites = { action -> appOpsRepository.betweenWrites { action() } },
         )
     }
 
@@ -342,7 +440,7 @@ class AppOpsNextApplication : Application() {
             tier = DiagnosticLogTier.IMPORTANT,
         )
         runCatching { newAppPolicyCoordinator.endWatcherForModeSwitch() }
-        runCatching { privilegedServiceClient.disconnect() }
+        runCatching { privilegedServiceClient.shutDown() }
         WorkingModeStore.write(this, mode)
         // A moment for the unbind transactions to leave before the process ends.
         Handler(Looper.getMainLooper()).postDelayed({
@@ -373,6 +471,12 @@ class AppOpsNextApplication : Application() {
                     "workingMode=${PrivilegeAccess.mode}",
             tier = DiagnosticLogTier.IMPORTANT,
         )
+        sensorBlocks.loadSaved()
+        PrivilegeAccess.addReadyListener({ sensorBlocks.replay() }, sticky = true)
+        PrivilegeAccess.addReadyListener({ restoreMonitor() }, sticky = true)
+        // After a reboot a foreground service may only start for a moment, which
+        // the root manager's answer can outlast.
+        if (PrivilegeAccess.mode == WorkingMode.ROOT) restoreMonitor(waitsForAccess = true)
         newAppPolicyCoordinator.start()
         // Read early, so the first list that groups by it is already grouped.
         favoriteOperationsState
@@ -382,7 +486,13 @@ class AppOpsNextApplication : Application() {
         applicationScope.launch {
             privilegedServiceClient.state
                 .filterIsInstance<PrivilegedServiceState.Connected>()
-                .collect { appOpsReadCapabilities.resolve() }
+                .collect {
+                    // Shizuku can grant access after its binder arrived, which only shows here.
+                    sensorBlocks.replay(onlyMissing = true)
+                    appOpsReadCapabilities.resolve()
+                    // Shizuku access granted while the app is open only shows here.
+                    restoreMonitor()
+                }
         }
     }
 
