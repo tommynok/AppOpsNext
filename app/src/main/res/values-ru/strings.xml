@@ -677,9 +677,9 @@
     <string name="update_sheet_downloading_percent">Загрузка… %1$d%%</string>
     <string name="update_sheet_installing">Установка… После завершения приложение откроется снова.</string>
     <string name="update_problem_download">Загрузка не завершена. Проверьте подключение и повторите попытку.</string>
-    <string name="update_problem_checksum">Загруженный файл не совпадает с релизом. Повторите попытку или скачайте его со страницы релиза.</string>
+    <string name="update_problem_checksum">Загруженный файл не соответствует релизу. Повторите попытку или скачайте его со страницы релиза.</string>
     <string name="update_problem_package">Загруженный файл не является APK AppOpsNext.</string>
-    <string name="update_problem_signature">Загруженный APK подписан другим сертификатом, чем установленное приложение, поэтому его нельзя установить поверх.</string>
+    <string name="update_problem_signature">Загруженный APK подписан не тем же сертификатом, что установленное приложение, поэтому его нельзя установить поверх.</string>
     <string name="monitor_not_running">Не запущен · повтор при следующем открытии приложения</string>
     <string name="monitor_access_count">%1$s · ×%2$d</string>
     <string name="monitor_stopped_reason">Не запущен · %1$s</string>
@@ -970,5 +970,5 @@
     <string name="sensor_block_replay">AppOpsNext автоматически повторно применит эту настройку после восстановления привилегированного доступа. При отключении доступом к датчикам снова будет управлять Android.</string>
     <string name="sensor_block_dont_show">Больше не показывать</string>
     <string name="sensor_block_confirm">Заблокировать</string>
-    <string name="sensor_block_failed">Не удалось изменить доступ к датчикам. Проверьте подключение и поддержку устройства.</string>
+    <string name="sensor_block_failed">Не удалось изменить доступ к датчикам. Проверьте подключение и поддержку на устройстве.</string>
 </resources>
